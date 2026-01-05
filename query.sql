@@ -183,13 +183,14 @@ SELECT first_name,
 FROM users WHERE email = 'ramadhan89.ari@gmail.com';
 
 -- 12. Get History
-SELECT 
-        h.id, 
-        h.order_id, 
-        h.review, 
+SELECT
+        o.id, 
+        o.order_id, 
+        o.review, 
         o.status
-FROM history h
-JOIN orders o ON o.id = h.order_id;
+FROM orders o
+WHERE status = 'done' AND o.user_id = 1
+JOIN user u ON o.user_id = u.Id;
 
 -- 13. Edit Profile
 UPDATE users SET first_name = 'Arri', last_name = 'Ramadhann', 
