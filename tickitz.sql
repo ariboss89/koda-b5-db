@@ -38,10 +38,13 @@ ALTER TABLE movies ADD COLUMN deleted_at TIMESTAMP;
 
 CREATE TABLE movie_genres (
   Id serial PRIMARY KEY,
+  movie_id int,
   genre_id int,
   created_at timestamp,
   updated_at timestamp
 );
+
+ALTER TABLE movie_genres ADD FOREIGN KEY (movie_id) REFERENCES movies ("Id");
 
 ALTER TABLE movie_genres RENAME COLUMN movie_id TO Id;
 ALTER TABLE movie_genres ADD COLUMN movie_id int;
